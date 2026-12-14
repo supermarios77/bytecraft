@@ -1,0 +1,274 @@
+{
+ "title": "Pick a direction for bytecraft",
+ "question": "Three working first screens. Pick one, say what to change, or ask for a new hand.",
+ "options": [
+  {
+   "id": "kit",
+   "kind": "assigned",
+   "label": "The Model Kit",
+   "kicker": "THE ROLL",
+   "lineage": "plastic model kits and their instruction sheets",
+   "thesis": "Every project is a part, and its status is its physical state: on the sprue, snapped off and painted, or in the spares box.",
+   "palette": [
+    "#1638c4",
+    "#2a52e8",
+    "#ffd400",
+    "#ff4d2e",
+    "#ffffff"
+   ],
+   "materials": [
+    "moulded plastic with real relief",
+    "wide heavy sans"
+   ],
+   "viewport": "The whole screen is one moulded frame; headline on the nameplate, projects hanging as parts.",
+   "risk": "Needs well drawn part shapes for each project, or it turns into toy-like decoration. Phones need the frame restacked.",
+   "raised": [
+    {
+     "from": "hand-drawn-zine-explainer",
+     "raise": "Each part carries a callout that explains the project."
+    },
+    {
+     "from": "neon-circuit",
+     "raise": "The frame is one continuous piece; nothing floats."
+    },
+    {
+     "from": "chromatophore-skin",
+     "raise": "A status change visibly changes the part itself."
+    },
+    {
+     "from": "desert-sign-drawing",
+     "raise": "Part numbers are a real key, not decoration."
+    },
+    {
+     "from": "boutique-sleeve",
+     "raise": "Dense instructions sit against wide empty plastic."
+    }
+   ],
+   "html": "/Users/mario/Documents/Projects/Web/bytecraft/.impeccable/mocks/decision/kit-card.html",
+   "comp": "/Users/mario/Documents/Projects/Web/bytecraft/.impeccable/mocks/decision/kit.webp"
+  },
+  {
+   "id": "network",
+   "kind": "pick",
+   "label": "Two Lines, One Lab",
+   "kicker": "IMPECCABLE\u2019S PICK",
+   "lineage": "transit maps and station signage",
+   "thesis": "Software and hardware are two lines; projects are stations and RetroBoy is the interchange.",
+   "palette": [
+    "#0d3b2e",
+    "#ff6b4a",
+    "#ffd23f",
+    "#f4fff9"
+   ],
+   "materials": [
+    "enamel signage",
+    "route lines"
+   ],
+   "viewport": "Huge headline beside a network that runs off both edges.",
+   "risk": "Transit maps are a known portfolio idea, and it is flatter than the kit.",
+   "html": "/Users/mario/Documents/Projects/Web/bytecraft/.impeccable/mocks/decision/map-card.html",
+   "comp": "/Users/mario/Documents/Projects/Web/bytecraft/.impeccable/mocks/decision/map.webp"
+  },
+  {
+   "id": "teletext",
+   "kind": "challenger",
+   "catalogId": "broadcast-programming-teletext-service",
+   "label": "Teletext",
+   "verdict": "competitive",
+   "lineage": "broadcast teletext magazines",
+   "thesis": "The lab as a teletext magazine: every project has a three-digit page you can key.",
+   "palette": [
+    "#000000",
+    "#ffff00",
+    "#00ffff",
+    "#00ff00",
+    "#ff00ff",
+    "#0000ff"
+   ],
+   "materials": [
+    "block mosaic",
+    "character grid"
+   ],
+   "viewport": "Page 100: blocky wordmark, then the project index.",
+   "risk": "Reads as retro novelty, and long notes are tiring in a pixel face.",
+   "case": "Very memorable and very Irish-television; loses on clarity for client work.",
+   "hero": "https://impeccable.style/worlds/cards/broadcast-programming-teletext-service-hero.webp",
+   "board": "https://impeccable.style/worlds/cards/broadcast-programming-teletext-service.webp",
+   "html": "/Users/mario/Documents/Projects/Web/bytecraft/.impeccable/mocks/decision/teletext-card.html",
+   "comp": "/Users/mario/Documents/Projects/Web/bytecraft/.impeccable/mocks/decision/teletext.webp"
+  },
+  {
+   "id": "zine",
+   "kind": "challenger",
+   "catalogId": "hand-drawn-zine-explainer",
+   "label": "Hand-drawn zine",
+   "verdict": "declined",
+   "lineage": "illustrated technical zines",
+   "thesis": "Marker drawings explain each project.",
+   "palette": [
+    "#f5f0e0",
+    "#111111",
+    "#ffd400"
+   ],
+   "materials": [
+    "marker",
+    "paper"
+   ],
+   "viewport": "A doodled diagram with a mascot.",
+   "risk": "Close to the look you just rejected.",
+   "case": "Too near the old doodle style.",
+   "hero": "https://impeccable.style/worlds/cards/hand-drawn-zine-explainer-hero.webp",
+   "board": "https://impeccable.style/worlds/cards/hand-drawn-zine-explainer.webp",
+   "kept": "Explanations attached to the thing."
+  },
+  {
+   "id": "neon",
+   "kind": "challenger",
+   "catalogId": "magnetism-electricity-plasma-hand-bent-neon-circuit",
+   "label": "Neon bench",
+   "verdict": "declined",
+   "lineage": "hand-bent neon fabrication",
+   "thesis": "The name bent as one glass tube.",
+   "palette": [
+    "#05060a",
+    "#2f5bff",
+    "#ff5a3c"
+   ],
+   "materials": [
+    "glass",
+    "gas glow"
+   ],
+   "viewport": "One lit script word in a dark room.",
+   "risk": "Looks like a bar sign.",
+   "case": "Says nothing about projects.",
+   "hero": "https://impeccable.style/worlds/cards/magnetism-electricity-plasma-hand-bent-neon-circuit-hero.webp",
+   "board": "https://impeccable.style/worlds/cards/magnetism-electricity-plasma-hand-bent-neon-circuit.webp",
+   "kept": "One continuous structure."
+  },
+  {
+   "id": "skin",
+   "kind": "challenger",
+   "catalogId": "reefs-bioluminescent-nocturnal-chromatophore-skin-language",
+   "label": "Living skin",
+   "verdict": "declined",
+   "lineage": "cephalopod skin",
+   "thesis": "A surface that signals by changing pattern.",
+   "palette": [
+    "#efe7d6",
+    "#7a2e1d",
+    "#18b7a6"
+   ],
+   "materials": [
+    "pigment cells"
+   ],
+   "viewport": "A pattern that ripples across the page.",
+   "risk": "Spectacle with no link to the lab.",
+   "case": "No tie to software or hardware.",
+   "hero": "https://impeccable.style/worlds/cards/reefs-bioluminescent-nocturnal-chromatophore-skin-language-hero.webp",
+   "board": "https://impeccable.style/worlds/cards/reefs-bioluminescent-nocturnal-chromatophore-skin-language.webp",
+   "kept": "State changes are visible."
+  },
+  {
+   "id": "sign",
+   "kind": "challenger",
+   "catalogId": "vernacular-ephemera-desert-neon-sign-program",
+   "label": "Sign drawing",
+   "verdict": "declined",
+   "lineage": "roadside sign shop drawings",
+   "thesis": "A stacked sign with each project billed.",
+   "palette": [
+    "#f1e6c8",
+    "#2bb3b0",
+    "#d9462f"
+   ],
+   "materials": [
+    "enamel",
+    "lamps"
+   ],
+   "viewport": "A tall sign beside its drawing.",
+   "risk": "Nostalgia from someone else\u2019s road.",
+   "case": "Wrong place and era.",
+   "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-desert-neon-sign-program-hero.webp",
+   "board": "https://impeccable.style/worlds/cards/vernacular-ephemera-desert-neon-sign-program.webp",
+   "kept": "Numbering that means something."
+  },
+  {
+   "id": "sleeve",
+   "kind": "challenger",
+   "catalogId": "posters-covers-sleeves-shibuya-boutique-sleeve",
+   "label": "Sleeve and band",
+   "verdict": "declined",
+   "lineage": "Tokyo record sleeves",
+   "thesis": "A bare face crossed by a dense credit band.",
+   "palette": [
+    "#e8e4da",
+    "#e8442e",
+    "#111111"
+   ],
+   "materials": [
+    "printed card",
+    "paper band"
+   ],
+   "viewport": "One mark and a crowded band.",
+   "risk": "Hides the projects behind styling.",
+   "case": "Projects end up as small print.",
+   "hero": "https://impeccable.style/worlds/cards/posters-covers-sleeves-shibuya-boutique-sleeve-hero.webp",
+   "board": "https://impeccable.style/worlds/cards/posters-covers-sleeves-shibuya-boutique-sleeve.webp",
+   "kept": "Dense against empty."
+  }
+ ],
+ "reroll": {
+  "registers": [
+   "safer",
+   "bolder"
+  ]
+ },
+ "buildPath": {
+  "value": "code"
+ },
+ "canon": true,
+ "steer": true,
+ "canonCard": {
+  "kind": "canon",
+  "label": "The usual studio site",
+  "thesis": "A clean portfolio, done very well.",
+  "palette": [
+   "#ffffff",
+   "#111111",
+   "#2455e6"
+  ],
+  "materials": [
+   "grid",
+   "screenshots"
+  ],
+  "viewport": "Headline, project list, footer.",
+  "risk": "Looks like everyone else, which you said you do not want.",
+  "wireframe": {
+   "cols": 12,
+   "rows": 10,
+   "regions": [
+    {
+     "label": "nav",
+     "x": 0,
+     "y": 0,
+     "w": 12,
+     "h": 1
+    },
+    {
+     "label": "headline",
+     "x": 1,
+     "y": 2,
+     "w": 8,
+     "h": 3
+    },
+    {
+     "label": "projects",
+     "x": 1,
+     "y": 6,
+     "w": 10,
+     "h": 4
+    }
+   ]
+  }
+ }
+}

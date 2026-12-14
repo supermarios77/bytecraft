@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>B field</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Schibsted+Grotesk:wght@500;800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>*{margin:0;box-sizing:border-box}body{width:1440px;height:900px;overflow:hidden;position:relative}canvas{position:absolute;inset:0;width:1440px;height:900px}div,p,h1,nav{position:absolute}nav{display:flex;gap:36px}body{background:#c9f24b;color:#10140a;font-family:"Schibsted Grotesk"}
+canvas{filter:drop-shadow(-34px 30px 30px #10104a66)}h1{left:44px;top:150px;font-family:Anton;font-weight:400;font-size:176px;line-height:.98;text-transform:uppercase}
+nav{right:48px;top:44px;font-size:19px;font-weight:800}</style>
+<div style="left:48px;top:38px;font-weight:800;font-size:30px;letter-spacing:-1px">bytecraft</div><nav><span>Lab</span><span>Notes</span><span>Siblings</span><span>Work with us</span></nav>
+<div style="left:860px;top:-80px;width:760px;height:1080px;background:#3b2bff;transform:rotate(9deg)"></div>
+<h1>Software.<br>Hardware.<br>Two<br>siblings.</h1><canvas></canvas>
+<p style="left:420px;top:512px;font-size:23px;font-weight:500;width:270px;line-height:1.35">A research lab in Dublin. We ship apps and solder our own handheld.</p>
+<div style="left:420px;top:628px;font-weight:800;font-size:23px;border-bottom:4px solid #10140a;padding-bottom:4px">Explore the lab</div><script type="module">
+let TEXT;const modA=await import('./bundle.js');const {THREE,makeDevice,stage}=modA;await document.fonts.ready;
+const {S,C,draw}=stage(document.querySelector('canvas'));
+
+const {D}=makeDevice({shell:'#c9d0ff',button:'#c9f24b',opacity:.42,frontOpacity:.16});S.add(D);D.scale.setScalar(1.18);D.position.set(3.7,-.3,0);D.rotation.set(-.32,-.55,.3);
+draw();</script>

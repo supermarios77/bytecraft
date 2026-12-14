@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>A stage</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;900&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>*{margin:0;box-sizing:border-box}body{width:1440px;height:900px;overflow:hidden;position:relative}canvas{position:absolute;inset:0;width:1440px;height:900px}div,p,h1,nav{position:absolute}nav{display:flex;gap:36px}body{background:radial-gradient(ellipse 70% 80% at 58% 45%,#ff7a3d,#d6361c 55%,#7a1408);font-family:"Hanken Grotesk";color:#fff3e6}
+h1{left:0;width:1440px;text-align:center;top:232px;font-size:338px;font-weight:900;letter-spacing:-18px;line-height:1}
+nav{right:48px;top:40px;font-size:19px;font-weight:500}
+canvas{filter:drop-shadow(-30px 34px 34px #4a0c0488)}.tabs{left:48px;right:48px;bottom:36px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tabs span{border-top:3px solid #fff3e655;padding-top:14px;font-size:19px;font-weight:500}.tabs span:first-child{border-color:#fff3e6;font-weight:900}</style>
+<div style="left:48px;top:36px;font-weight:900;font-size:28px;letter-spacing:-1px">bytecraft</div><nav><span>Lab</span><span>Notes</span><span>Siblings</span><span>Work with us</span></nav>
+<h1>RetroBoy</h1><canvas></canvas>
+<p style="left:48px;top:640px;font-size:25px;line-height:1.35;font-weight:500;width:300px">A handheld we are building ourselves, down to the board.</p>
+<div style="right:48px;top:700px;background:#fff3e6;color:#7a1408;border-radius:99px;padding:20px 34px;font-weight:900;font-size:21px">See how it’s going</div>
+<div class="tabs"><span>RetroBoy, building</span><span>Altyzo, building</span><span>Tasbihly, shipped</span><span>PagePocket, shipped</span></div><script type="module">
+let TEXT;const modA=await import('./bundle.js');const {THREE,makeDevice,stage}=modA;await document.fonts.ready;
+const {S,C,draw}=stage(document.querySelector('canvas'));
+
+const {D}=makeDevice({shell:'#ffb09a',button:'#fff1de',opacity:.34,frontOpacity:.14});S.add(D);D.scale.setScalar(.99);D.position.set(.6,.34,0);D.rotation.set(-.2,-.5,.2);
+draw();</script>

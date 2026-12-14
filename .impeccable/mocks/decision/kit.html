@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>bytecraft: the kit</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#1638c4}
+svg{display:block;width:100%;height:auto;font-family:Archivo,"Helvetica Neue",sans-serif}
+.h{font-weight:900;font-stretch:125%;fill:#fff;letter-spacing:-2px}
+.n{font-weight:800;font-stretch:112%;fill:#fff;font-size:30px}
+.s{font-weight:500;fill:#dfe6ff;font-size:19px}
+.k{font-weight:800;fill:#10173f;font-size:19px}
+a{cursor:pointer}.part{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+a:hover .part,a:focus .part{transform:translate(0,-9px)}
+a:focus{outline:none}a:focus .ring{stroke:#ffd400;stroke-width:4}
+@media (prefers-reduced-motion:reduce){.part{transition:none}}
+</style>
+<svg viewBox="0 0 1440 900" role="img" aria-label="bytecraft projects shown as parts of a model kit">
+<defs>
+ <filter id="m" x="-10%" y="-10%" width="125%" height="130%" color-interpolation-filters="sRGB">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="b"/>
+  <feSpecularLighting in="b" surfaceScale="6" specularConstant=".75" specularExponent="22" lighting-color="#fff" result="sp"><feDistantLight azimuth="235" elevation="42"/></feSpecularLighting>
+  <feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/>
+  <feDropShadow in="SourceGraphic" dx="7" dy="10" stdDeviation="6" flood-color="#04104a" flood-opacity=".55" result="d"/>
+  <feMerge><feMergeNode in="d"/><feMergeNode in="sp2"/></feMerge>
+ </filter>
+</defs>
+<rect width="1440" height="900" fill="#1638c4"/>
+
+<!-- runner frame: one connected piece -->
+<g filter="url(#m)" stroke="#2a52e8" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <rect x="30" y="30" width="1380" height="840" rx="34"/>
+ <path d="M30 360H1410 M560 360V870 M990 360V870 M560 640H990"/>
+ <path d="M300 360v62 M775 360v40 M775 640v34 M1200 360v55"/>
+</g>
+
+<!-- nameplate -->
+<text class="h" x="76" y="112" font-size="40">bytecraft</text>
+<g class="n" font-size="22"><text class="s" x="996" y="106">Lab</text><text class="s" x="1056" y="106">Notes</text><text class="s" x="1140" y="106">Siblings</text><text class="s" x="1240" y="106">Work with us</text></g>
+<text class="h" x="72" y="232" font-size="96">Two siblings. One kit.</text>
+<text class="h" x="72" y="318" font-size="62" style="fill:#ffd400">Some assembly required.</text>
+<text class="s" x="1060" y="276">Software, AI and hardware.</text>
+<text class="s" x="1060" y="304">Built in Dublin, one part at a time.</text>
+
+<!-- RetroBoy: still on the sprue, unpainted -->
+<a href="#retroboy">
+ <g class="part" filter="url(#m)" fill="#2a52e8">
+  <rect x="170" y="420" width="262" height="330" rx="28"/>
+  <rect x="200" y="452" width="202" height="142" rx="10" fill="#1d43d0"/>
+  <path d="M232 632h26v-26h28v26h26v28h-26v26h-28v-26h-26z" fill="#3b63f5"/>
+  <circle cx="362" cy="632" r="20" fill="#3b63f5"/><circle cx="336" cy="680" r="20" fill="#3b63f5"/>
+ </g>
+ <rect class="ring" x="160" y="410" width="282" height="350" rx="34" fill="none"/>
+ <text class="h" x="301" y="534" font-size="30" text-anchor="middle">RetroBoy</text>
+ <text class="s" x="76" y="800">Part 1. ESP32 handheld, by Sully.</text>
+ <text class="s" x="76" y="828">Not glued yet: still being built.</text>
+</a>
+
+<!-- Tasbihly: snapped off and painted (shipped) -->
+<a href="#tasbihly">
+ <g class="part">
+  <g filter="url(#m)">
+   <g fill="#ffd400">
+    <circle cx="775" cy="420" r="17"/><circle cx="813" cy="429" r="17"/><circle cx="841" cy="456" r="17"/><circle cx="852" cy="494" r="17"/><circle cx="841" cy="532" r="17"/><circle cx="813" cy="559" r="17"/><circle cx="775" cy="569" r="17"/><circle cx="737" cy="559" r="17"/><circle cx="709" cy="532" r="17"/><circle cx="698" cy="494" r="17"/><circle cx="709" cy="456" r="17"/><circle cx="737" cy="429" r="17"/>
+   </g>
+  </g>
+  <text class="h" x="775" y="502" font-size="22" text-anchor="middle">Tasbihly</text>
+ </g>
+ <rect class="ring" x="668" y="394" width="214" height="200" rx="20" fill="none"/>
+ <text class="s" x="775" y="618" text-anchor="middle">Part 3. Shipped. About 47 downloads a day.</text>
+</a>
+
+<!-- PagePocket: shipped -->
+<a href="#pagepocket">
+ <g class="part" filter="url(#m)">
+  <path d="M690 676h170v66c0 46-40 68-85 80-45-12-85-34-85-80z" fill="#ff4d2e"/>
+  <rect x="722" y="660" width="106" height="62" rx="6" fill="#fff"/>
+ </g>
+ <rect class="ring" x="680" y="656" width="190" height="176" rx="18" fill="none"/>
+ <text class="h" x="775" y="764" font-size="19" text-anchor="middle">PagePocket</text>
+ <text class="s" x="775" y="850" text-anchor="middle">Part 4. Shipped.</text>
+</a>
+
+<!-- Altyzo: on the sprue -->
+<a href="#altyzo">
+ <g class="part" filter="url(#m)">
+  <circle cx="1180" cy="494" r="80" fill="none" stroke="#2a52e8" stroke-width="30"/>
+  <path d="M1238 552l72 72" stroke="#2a52e8" stroke-width="38" stroke-linecap="round"/>
+ </g>
+ <rect class="ring" x="1080" y="398" width="250" height="250" rx="24" fill="none"/>
+ <text class="h" x="1180" y="504" font-size="30" text-anchor="middle">Altyzo</text>
+ <text class="s" x="1025" y="668">Part 2. AI tools for SEO agencies.</text>
+ <text class="s" x="1025" y="696">Still on the sprue.</text>
+</a>
+
+<!-- action: decal -->
+<a href="#retroboy-story">
+ <g class="part">
+  <rect x="1025" y="738" width="350" height="80" rx="40" fill="#ffd400"/>
+  <text class="k" x="1200" y="787" text-anchor="middle" style="font-size:24px">Open RetroBoy  →</text>
+ </g>
+</a>
+<text class="s" x="1042" y="858">Spares box: six retired parts.</text>
+</svg>

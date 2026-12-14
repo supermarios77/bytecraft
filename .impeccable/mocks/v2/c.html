@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>C exploded</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;900&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>*{margin:0;box-sizing:border-box}body{width:1440px;height:900px;overflow:hidden;position:relative}canvas{position:absolute;inset:0;width:1440px;height:900px}div,p,h1,nav{position:absolute}nav{display:flex;gap:36px}body{background:linear-gradient(180deg,#eef1f4,#cfd6de);color:#0d1117;font-family:"Schibsted Grotesk"}
+canvas{filter:drop-shadow(0 40px 28px #1b2a4433)}h1{left:48px;top:150px;font-size:96px;font-weight:900;letter-spacing:-5px;line-height:.92}
+nav{right:48px;top:40px;font-size:18px;font-weight:500}.l{font-size:21px;font-weight:500;border-top:2px solid #0d1117;padding-top:10px;width:196px;height:110px;line-height:1.35;font-size:18px;top:752px}.l b{font-size:22px;display:block;font-weight:900}</style>
+<div style="left:48px;top:36px;font-weight:900;font-size:28px;letter-spacing:-1px">bytecraft</div><nav><span>Lab</span><span>Notes</span><span>Siblings</span><span>Work with us</span></nav>
+<h1>We open<br>things<br>up.</h1>
+<p style="left:52px;top:475px;font-size:23px;line-height:1.4;width:330px">Two siblings in Dublin. Marios writes the software. Sully builds what it runs on.</p>
+<div style="left:52px;top:620px;background:#0d1117;color:#fff;border-radius:99px;padding:19px 32px;font-weight:900;font-size:20px">Explore RetroBoy</div>
+<canvas></canvas>
+<div class="l" data-k="controls"><b>Buttons</b>For pressing, repeatedly.</div>
+<div class="l" data-k="screen"><b>Screen</b>Where Marios’s code ends up.</div>
+<div class="l" data-k="board"><b>Board</b>ESP32. Sully’s department.</div>
+<div class="l" data-k="back"><b>Shell</b>Clear, so faults show.</div>
+<script type="module">
+let TEXT;const modA=await import('./bundle.js');const {THREE,makeDevice,stage}=modA;await document.fonts.ready;
+const {S,C,draw}=stage(document.querySelector('canvas'),{fov:22,dist:24});
+
+const {D,L}=makeDevice({shell:'#6fb6ff',button:'#ff5c39',opacity:.55,frontOpacity:.3});S.add(D);
+const z={back:-4.6,battery:-2.9,board:-1.2,screen:.9,controls:2.5,front:4.3};for(const k in L)L[k].position.z=z[k];
+D.rotation.set(-.12,-.98,.06);D.position.set(2.05,-.1,0);D.scale.setScalar(.92);
+S.updateMatrixWorld();C.updateMatrixWorld();
+for(const el of document.querySelectorAll('.l')){const v=new THREE.Box3().setFromObject(L[el.dataset.k]).getCenter(new THREE.Vector3()).project(C);el.style.left={controls:520,screen:745,board:970,back:1195}[el.dataset.k]+'px'}
+draw();</script>

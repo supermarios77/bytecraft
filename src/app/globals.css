@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+/* The same values as PAGE and TYPE in components/stage/themes.ts. */
+@theme {
+  --color-paper: #05070f;
+  --color-raised: #0d1222;
+  --color-ink: #e9efff;
+  --color-muted: #98a2bd;
+  --color-cool: #f5f8ff;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color-scheme: dark;
+    scrollbar-color: #4338e0 var(--color-paper);
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  /* Rings and selection follow the colour they sit on. */
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: #9db4ff;
+    color: var(--color-paper);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .md {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-size: 18px;
+    line-height: 1.6;
+    @variant md { font-size: 20px; }
+  }
+
+  .md p:not(:has(img, span)) {
+    max-width: 640px;
+  }
+
+  .md h2,
+  .md h3 {
+    font-size: 24px;
+    line-height: 1.15;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    @variant md { font-size: 32px; }
+  }
+
+  .md a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* Numbered lists in a story are attempts. */
+  .md ol {
+    counter-reset: attempt;
+  }
+
+  .md li {
+    counter-increment: attempt;
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    column-gap: 24px;
+    padding: 16px 0;
+    border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  }
+
+  .md li::before {
+    content: "Attempt " counter(attempt);
+    grid-row: span 2;
+    font-size: 14px;
+    opacity: 0.7;
+  }
+}
+
+/* One world per page. Home and the project stories keep the cobalt stage. */
+.mat {
+  color: var(--color-cool);
+  background:
+    linear-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgb(255 255 255 / 0.09) 1px, transparent 1px) 0 0 / 48px 48px,
+    #06774a;
+}
+
+.notebook {
+  color: #101a5c;
+  background:
+    linear-gradient(rgb(42 33 168 / 0.11) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgb(42 33 168 / 0.11) 1px, transparent 1px) 0 0 / 32px 32px,
+    #eef2fd;
+}
+
+/* White capsules would vanish on paper. */
+html:has(.notebook) [data-capsule] {
+  background: #101a5c;
+  color: var(--color-cool);
+}
+
+html:has(.notebook) [data-capsule]:focus-visible {
+  outline-color: #101a5c;
+}
+
+/* Overscroll shows the page's own colour, not the dark default. */
+html:has(.mat) {
+  background: #06774a;
+}
+
+html:has(.notebook),
+html:has(.notebook) body {
+  background: #eef2fd;
+  color-scheme: light;
+}
+
+html:has(.airmail) {
+  background: #c01f16;
+}
+
+.airmail {
+  color: #fff;
+  background: #c01f16;
+}
+
+.envelope {
+  background: repeating-linear-gradient(135deg, #1d3fbf 0 18px, #f5f8ff 18px 30px, #e0352b 30px 48px, #f5f8ff 48px 60px);
+}
+
+.stamp {
+  background: #1d3fbf;
+  outline: 6px dotted #1d3fbf;
+}
+
+/* The statement lights up word by word as it scrolls into view. */
+@supports (animation-timeline: view()) {
+  .reveal-word {
+    animation: light-up linear both;
+    animation-timeline: view();
+  }
+}
+
+@keyframes light-up {
+  from {
+    opacity: 0.16;
+  }
+}
+
+.stage-letter {
+  animation: letter-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    translate: 0 0.5em;
+    rotate: 8deg;
+  }
+}
+
+.stage-wipe {
+  animation: wipe 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes wipe {
+  from {
+    clip-path: circle(0% at 50% 100%);
+  }
+  to {
+    clip-path: circle(150% at 50% 100%);
+  }
+}

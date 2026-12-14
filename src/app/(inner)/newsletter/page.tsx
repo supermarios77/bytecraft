@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { SignupForm } from "@/components/signup-form";
 import { gutter, heading, inner } from "@/components/styles";
 import { showDrafts } from "@/lib/content";
+import { signupOpen } from "@/lib/newsletter";
 
 const description = "A short email every two weeks about what we built, what broke and what we learned.";
 export const metadata: Metadata = { title: "Newsletter", description };
@@ -36,9 +37,9 @@ export default function Newsletter() {
                   </li>
                 ))}
               </ul>
-              {/* No email service yet: production must not accept addresses or claim success. */}
-              {showDrafts ? (
-                <SignupForm />
+              {/* Without an email service, production must not accept addresses or claim success. */}
+              {signupOpen() || showDrafts ? (
+                <SignupForm preview={!signupOpen()} />
               ) : (
                 <>
                   <h2 className="text-2xl font-black tracking-[-.02em]">Signup is not open yet.</h2>

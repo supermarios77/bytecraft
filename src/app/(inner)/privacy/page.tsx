@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { email, Legal, legalLink, type LegalSection } from "@/components/legal";
+import { signupOpen } from "@/lib/newsletter";
 
 const description = "What Bytecraft’s website, apps and services collect, why, how long we keep it and what you can ask us to do.";
 export const metadata: Metadata = { title: "Privacy", description };
@@ -81,7 +82,9 @@ const sections: LegalSection[] = [
     title: "Newsletter",
     body: (
       <>
-        <p>Signup is not open yet. When it is, this is how it will work. You confirm by email before you receive anything, and every issue has an unsubscribe link.</p>
+        <p>
+          {!signupOpen() && "Signup is not open yet. When it is, this is how it will work. "}You confirm by email before you receive anything, and every issue has an unsubscribe link.
+        </p>
         <Use name="Sending the newsletter" what="Your email address and when you confirmed." why="To send you the newsletter." basis="Your consent." kept="Until you unsubscribe. We may keep a note of your address only to make sure we do not email you again." />
       </>
     ),
@@ -136,7 +139,7 @@ const sections: LegalSection[] = [
         <p>We do not sell personal data, and we do not share it for advertising. These companies help us run things:</p>
         <ul>
           <li>Vercel, which hosts this website ({out("https://vercel.com/legal/privacy-notice", "its privacy notice")});</li>
-          <li>Resend, which will send the newsletter ({out("https://resend.com/legal/privacy-policy", "its privacy policy")});</li>
+          <li>Resend, which {signupOpen() ? "sends" : "will send"} the newsletter ({out("https://resend.com/legal/privacy-policy", "its privacy policy")});</li>
           <li>Apple, for the App Store, payments, iCloud and app crash and usage reporting ({out("https://www.apple.com/legal/privacy/", "its privacy policy")});</li>
           <li>the company that provides our email.</li>
         </ul>

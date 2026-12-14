@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { signupOpen } from "@/lib/newsletter";
 import { PAGE, THEMES, TYPE } from "@/components/stage/themes";
 import { gutter, inner, pill } from "./styles";
 
@@ -47,10 +48,12 @@ export function NewsletterCta() {
             <Link href="/newsletter" className={`${pill} bg-ink text-paper focus-visible:outline-cool`}>
               About the newsletter
             </Link>
-            <p className="flex items-center gap-3">
-              <span aria-hidden="true" className="size-2.5 rounded-full" style={{ background: THEMES.beads.accent }} />
-              Signup is not open yet.
-            </p>
+            {!signupOpen() && (
+              <p className="flex items-center gap-3">
+                <span aria-hidden="true" className="size-2.5 rounded-full" style={{ background: THEMES.beads.accent }} />
+                Signup is not open yet.
+              </p>
+            )}
           </div>
         </div>
         <Letter />

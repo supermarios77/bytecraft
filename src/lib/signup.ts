@@ -1,7 +1,7 @@
 // Catches typos only; the confirmation email is what proves an address works.
 export function signupError(email: string) {
   const address = email.trim();
-  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) return null;
+  if (address.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) return null;
   const noEnding = /^[^\s@]+@[^\s@.]+$/.test(address);
   return {
     field: "email",

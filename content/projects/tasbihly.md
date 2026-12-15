@@ -6,6 +6,16 @@ summary: Prayer beads for iPhone.
 model: beads
 line: Prayer beads for iPhone. Downloaded about 47 times a day.
 status: shipped
+# The /apps/tasbihly page. Confirmed facts only. Add `appStore: <link>` to show the download button.
+facts:
+  - title: No ads.
+    text: There are none in the app.
+  - title: No account.
+    text: There is nothing to sign up for.
+  - title: Donations are optional.
+    text: Giving is up to you.
+  - title: An aid for counting.
+    text: It does not give religious rulings or advice.
 home: featured
 tagline: 47 downloads a day.
 doodle: beads

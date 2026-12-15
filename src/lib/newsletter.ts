@@ -1,4 +1,4 @@
-// Server only. Nothing is stored here: the confirmation link carries the address, signed.
+// Server only: everything that goes through Resend. Nothing is stored here: the confirmation link carries the address, signed.
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
 const day = 86_400_000;
@@ -74,6 +74,18 @@ export function sendConfirmation(email: string) {
   const message = { from: process.env.NEWSLETTER_FROM, to: email, subject: "Confirm your subscription", ...confirmationEmail(link) };
   // Keyed on the whole message: Resend refuses a reused key whose content changed.
   return resend("POST", "/emails", message, { "Idempotency-Key": `confirm/${createHash("sha256").update(JSON.stringify(message)).digest("hex")}` });
+}
+
+// Plain text on purpose: these are a stranger's words.
+export function sendEnquiry(values: Record<string, string>) {
+  const message = {
+    from: process.env.NEWSLETTER_FROM,
+    to: "support@bytecraft.cc",
+    reply_to: values.email,
+    subject: "Working together",
+    text: `We are making: ${values.making}\n\nIt is for: ${values.for}\n\nWe are stuck on: ${values.stuck}\n\nReply to: ${values.email}`,
+  };
+  return resend("POST", "/emails", message, { "Idempotency-Key": `hire/${createHash("sha256").update(JSON.stringify(message)).digest("hex")}` });
 }
 
 export async function addSubscriber(email: string) {

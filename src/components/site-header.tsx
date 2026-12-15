@@ -22,7 +22,7 @@ export function SiteHeader() {
             key={href}
             href={href}
             aria-current={path === href ? "page" : undefined}
-            className={`${wide ? "max-md:hidden " : ""}flex min-h-11 items-center rounded-full px-2.5 text-[13px] font-black transition-colors hover:bg-[#4338e0] hover:text-white aria-[current=page]:bg-paper aria-[current=page]:text-cool md:px-5 md:text-base`}
+            className={`${wide ? "max-md:hidden " : ""}flex min-h-11 items-center rounded-full px-2.5 text-[13px] font-black transition-colors hover:bg-[#4338e0] hover:text-white aria-[current=page]:bg-paper aria-[current=page]:text-cool whitespace-nowrap md:px-3 md:text-base lg:px-5`}
           >
             {label}
           </Link>

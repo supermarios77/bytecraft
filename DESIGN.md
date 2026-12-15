@@ -48,6 +48,8 @@ Base everywhere: Hanken 900, the two capsules, the cobalt footer. Each page then
 - **Newsletter:** airmail. Red page, the letter in a striped envelope with a stamp, signup form inside.
 - **Side quests:** a short dark heading, then one full-screen colour band per quest with a huge name and its own 3D object, stacking as you scroll. Dead ends go grey and are struck through.
 - **About:** “About us”, readable top to bottom without clicking. Each chapter is an open bright file folder holding one sheet of paper; only the FAQ answers are tucked away. Copy is dry and funny.
+- **Hire us:** immersive, no rules or borders. The first screen is the contact form on a cobalt stage: one huge question at a time, four in all, with a 3D object that changes at each step. Nothing else is on the page. The four objects (blocks, people, knot, paper plane) are its own. The bricks are a quiet toy: drag, drop, snap to the studs.
+- **App pages:** the app’s own stage colour and 3D object, its name huge, then plain facts on the dark page. Own header and footer: no newsletter, no jokes.
 - **Support:** plain dark page, no world and no jokes: the address, one row per shipped app, what to include. Linked from the footer.
 - **Privacy and terms:** plain documents on the dark page, one narrow column (`components/legal.tsx`), no jokes. A dashed list of unconfirmed facts shows in development only.
 - **Story:** `Poster` on the project's own colour. **404:** the same, gone grey.

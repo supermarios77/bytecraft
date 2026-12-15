@@ -17,9 +17,10 @@ Direction "Stage", chosen 2026-12-13. It replaces the earlier grey-tile and ink-
 - Stage colours live in `src/components/stage/themes.ts`; text must stay readable (tested). Warm colours were rejected: cool cobalt on the stage, dark page below. Exception (asked 2026-12-13): the how-it-goes folders are bright red, orange, yellow, green, and so are the About folders.
 - The 3D objects are invented stand-ins until real designs or screenshots exist.
 - Gradients and shadows are allowed. No Material Design, no card grids.
-- Below the stage the home page is calm, to complement it: dark, near-black blue, a plain list, no 3D.
+- Below the stage the home page is calm, to complement it: dark, near-black blue, a plain list, no 3D. Dark only: a light mode was built and removed (2026-12-15).
+- Sound: only the easter egg blips, synthesised, and only after a click or tap. No background music (built and removed 2026-12-15), so no mute button.
 - Home order: two floating white capsules as nav (wordmark left, links right), stage, statement, projects (On the desk / Shelved), how it goes (stacking panels), notes (hidden while there are no real ones), newsletter, footer.
-- Built so far: home, /lab, project story, side quests (stacked colour bands), notes, note post, newsletter, about, support, privacy, terms, 404, all in this look with the same header and footer. Each inner page has its own world (see DESIGN.md), so green, red and yellow are allowed there. The old doodle components are removed; `public/sketches/` is unused for now.
+- Built so far: home, /lab, project story, side quests (stacked colour bands), notes, note post, newsletter, about, hire us, support, privacy, terms, 404, all in this look with the same header and footer. Each inner page has its own world (see DESIGN.md), so green, red and yellow are allowed there. The old doodle components are removed; `public/sketches/` is unused for now.
 
 ## Routes
 | Route | Old reference name (design/ folder removed) |
@@ -33,8 +34,9 @@ Direction "Stage", chosen 2026-12-13. It replaces the earlier grey-tile and ink-
 | /newsletter | newsletter, newsletter-states |
 | /about | none (asked 2026-12-13) |
 | /support | none (asked 2026-12-14) |
+| /hire | none (asked 2026-12-14) |
 | /privacy, /terms | none (asked 2026-12-14); cover every product; the Tasbihly addresses redirect here |
-| /apps/tasbihly | tasbihly |
+| /apps/tasbihly, /apps/pagepocket | tasbihly (no design for PagePocket); own plain header and footer |
 | /apps/tasbihly/privacy, /terms | tasbihly-privacy, tasbihly-terms |
 
 Shared header and footer on all main pages (the two capsules). Tasbihly pages stay clean: no newsletter, no jokes.
@@ -76,6 +78,7 @@ Keyboard usable with visible focus, tap targets 44px+, WCAG AA text contrast, se
 
 ## Not in the first version
 Cat interactions, tappable beads, mini game, comic strips. Don't build until asked.
+Built when asked (2026-12-14): swiping across the whole footer wordmark makes its letters fall, with synthesised sound; "Real bugs." in the footer lets out a bug to pop (a cartoon bug, never realistic: some people fear bugs) (they keep off the wordmark); spinning a home stage object too hard breaks it apart (not the Tasbihly beads).
 
 ## How to work
 Plan first. Build in this order and stop for review after each: (1) setup, tokens, header/footer, home; (2) lab, project story, notes; (3) newsletter; (4) Tasbihly and legal; (5) checks and deploy. Run lint and build, and compare screenshots with `design/screens` at 375 and 1280, before calling a step done.

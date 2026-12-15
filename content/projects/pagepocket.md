@@ -6,6 +6,16 @@ summary: An offline browser for iOS.
 model: pocket
 line: Your pages, saved for when the signal isn’t.
 status: shipped
+# The /apps/pagepocket page. Confirmed facts only. Add `appStore: <link>` to show the download button.
+facts:
+  - title: Read offline.
+    text: Save a page while you have signal and open it when you do not.
+  - title: Three websites free.
+    text: Saving more needs a subscription, monthly or annual.
+  - title: iCloud sync.
+    text: Your saved pages can sync between your devices through your iCloud account.
+  - title: Nothing deleted.
+    text: If a subscription ends, websites beyond the free three are locked until you renew.
 home: featured
 tagline: For when the internet has other plans.
 image: /sketches/pagepocket.png

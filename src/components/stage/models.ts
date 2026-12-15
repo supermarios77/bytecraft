@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
-export type Model = "lens" | "beads" | "pocket" | "hourglass" | "eye" | "funnel";
+export type Model = "lens" | "beads" | "pocket" | "hourglass" | "eye" | "funnel" | "people" | "knot" | "plane";
 
 // Seeded, so the textures look the same on every visit.
 let seed = 7;
@@ -19,7 +19,7 @@ function texture(w: number, h: number, draw: (g: CanvasRenderingContext2D) => vo
   return t;
 }
 
-const paint = (color: string, extra: THREE.MeshPhysicalMaterialParameters = {}) =>
+export const paint = (color: string, extra: THREE.MeshPhysicalMaterialParameters = {}) =>
   new THREE.MeshPhysicalMaterial({ color, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.12, ...extra });
 const clear = (color: string, opacity: number) => paint(color, { transparent: true, opacity, roughness: 0.12, depthWrite: false });
 
@@ -29,7 +29,7 @@ function add(parent: THREE.Object3D, geometry: THREE.BufferGeometry, material: T
   parent.add(mesh);
   return mesh;
 }
-const box = (p: THREE.Object3D, w: number, h: number, d: number, r: number, m: THREE.Material, x = 0, y = 0, z = 0) =>
+export const box = (p: THREE.Object3D, w: number, h: number, d: number, r: number, m: THREE.Material, x = 0, y = 0, z = 0) =>
   add(p, new RoundedBoxGeometry(w, h, d, 6, r), m, x, y, z);
 const disc = (p: THREE.Object3D, r: number, d: number, m: THREE.Material, x: number, y: number, z: number) => {
   const mesh = add(p, new THREE.CylinderGeometry(r, r, d, 48), m, x, y, z);
@@ -164,9 +164,9 @@ function pocket() {
       }),
     });
   [
-    ["#7c6cff", -0.8, 0.85, -0.32, 0.22],
-    ["#14c38e", 0.8, 1.05, -0.2, -0.17],
-    ["#2bb8ff", 0, 1.4, -0.02, 0.03],
+    ["#7c6cff", -0.8, 0.85, -0.09, 0.22],
+    ["#14c38e", 0.8, 1.05, -0.05, -0.17],
+    ["#2bb8ff", 0, 1.4, -0.01, 0.03],
   ].forEach(([tone, x, y, z, turn]) => {
     box(g, 2.3, 3.2, 0.05, 0.02, page(tone as string), x as number, y as number, z as number).rotation.z = turn as number;
   });
@@ -180,21 +180,30 @@ function pocket() {
     .closePath();
   const cloth = denim();
   const fabric = new THREE.MeshStandardMaterial({ map: cloth, bumpMap: cloth, bumpScale: 1.5, roughness: 0.92, envMapIntensity: 0.55 });
-  add(g, new THREE.ExtrudeGeometry(outline, { depth: 0.22, curveSegments: 32, bevelSize: 0.09, bevelThickness: 0.1, bevelSegments: 5 }), fabric, 0, 0, 0.12);
+  const panel = new THREE.ExtrudeGeometry(outline, { depth: 0.06, curveSegments: 32, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 3 });
+  add(g, panel, fabric, 0, 0, 0.05); // front
+  add(g, panel, fabric, 0, 0, -0.22); // back: the pages sit between the two
+  // The sides and bottom that join them. Open at the top, where the pages go in.
+  const gusset = new THREE.Shape(
+    [[2, 0.6], [1.9, -1.6], [0, -2.75], [-1.9, -1.6], [-2, 0.6], [-1.8, 0.6], [-1.72, -1.5], [0, -2.54], [1.72, -1.5], [1.8, 0.6]].map(([x, y]) => new THREE.Vector2(x, y)),
+  );
+  add(g, new THREE.ExtrudeGeometry(gusset, { depth: 0.17, bevelSize: 0.03, bevelThickness: 0.02, bevelSegments: 2 }), fabric, 0, 0, -0.14);
 
   // Two rows of orange topstitching that follow the edge, and a rivet in each top corner.
   const thread = paint("#cfe0ff", { roughness: 0.6, clearcoat: 0 });
-  for (const inset of [0.91, 0.83]) {
-    const points = outline.getSpacedPoints(120).map((p) => new THREE.Vector3(p.x * inset, (p.y + 0.8) * inset - 0.8, 0.46));
+  // Front, back, and the side seam (which skips the open top).
+  for (const [inset, z] of [[0.91, 0.16], [0.83, 0.16], [0.91, -0.27], [1.025, -0.055]]) {
+    const points = outline.getSpacedPoints(120).map((p) => new THREE.Vector3(p.x * inset, (p.y + 0.8) * inset - 0.8, z));
     points.forEach((from, i) => {
       const to = points[(i + 1) % points.length];
+      if (inset > 1 && Math.max(from.y, to.y) > 0.4) return;
       const dash = add(g, new THREE.CapsuleGeometry(0.022, from.distanceTo(to) * 0.55, 4, 8), thread);
       dash.position.lerpVectors(from, to, 0.5);
       dash.rotation.z = Math.atan2(to.y - from.y, to.x - from.x) - Math.PI / 2;
     });
   }
   const copper = paint("#c8d4e8", { metalness: 1, roughness: 0.3 });
-  for (const x of [-1.66, 1.66]) disc(g, 0.13, 0.08, copper, x, 0.3, 0.48);
+  for (const x of [-1.66, 1.66]) disc(g, 0.13, 0.08, copper, x, 0.3, 0.15);
   g.rotation.set(-0.16, -0.36, 0.07);
   return g;
 }
@@ -262,7 +271,76 @@ function funnel() {
   return g;
 }
 
-const BUILD = { beads, lens, pocket, hourglass, eye, funnel };
+// Something half built: three blocks down, the next on its way.
+
+// The people it is for: three of them, the middle one stepping forward.
+function people() {
+  const g = new THREE.Group();
+  const eyes = paint("#0a0620", { roughness: 0.1 });
+  ([
+    ["#35e0d0", -1.75, -0.2, -0.6, 0.9, 0.14],
+    ["#b9a4ff", 1.75, -0.35, -0.6, 0.82, -0.14],
+    ["#f5f8ff", 0, 0, 0.5, 1.1, 0],
+  ] as const).forEach(([tone, x, y, z, size, lean]) => {
+    const person = new THREE.Group();
+    const m = paint(tone, { roughness: 0.22 });
+    add(person, new THREE.CapsuleGeometry(0.85, 1, 16, 48), m, 0, -0.9, 0);
+    add(person, new THREE.SphereGeometry(0.72, 48, 32), m, 0, 1.25, 0);
+    for (const side of [-0.24, 0.24]) add(person, new THREE.SphereGeometry(0.09, 16, 12), eyes, side, 1.34, 0.67);
+    person.position.set(x, y, z);
+    person.scale.setScalar(size);
+    person.rotation.z = lean;
+    g.add(person);
+  });
+  g.rotation.set(0.08, -0.25, 0);
+  return g;
+}
+
+// Stuck: one thick cord, thoroughly tied up, with both ends hanging out.
+function knot() {
+  const g = new THREE.Group();
+  const cord = paint("#35e0d0", { roughness: 0.18 });
+  add(g, new THREE.TorusKnotGeometry(1.55, 0.36, 320, 32, 3, 5), cord);
+  const cap = paint("#f5f8ff", { roughness: 0.2 });
+  for (const side of [-1, 1]) {
+    const curve = new THREE.CubicBezierCurve3(
+      new THREE.Vector3(side * 1.6, -0.3 * side, 0),
+      new THREE.Vector3(side * 3, -0.6 * side, 0.4),
+      new THREE.Vector3(side * 2.4, -2 * side, 0.6),
+      new THREE.Vector3(side * 3.3, -2.2 * side, 0.3),
+    );
+    add(g, new THREE.TubeGeometry(curve, 48, 0.3, 24), cord);
+    add(g, new THREE.SphereGeometry(0.38, 32, 24), cap, side * 3.3, -2.2 * side, 0.3);
+  }
+  g.rotation.set(-0.35, 0.3, 0.2);
+  return g;
+}
+
+// A paper plane leaving, with a dotted trail behind it.
+function plane() {
+  const g = new THREE.Group();
+  const nose = [3, 0.4, 0];
+  const left = [-2, 0.75, 2.4];
+  const right = [-2, 0.75, -2.4];
+  const spine = [-1.6, 0.35, 0];
+  const keel = [-1.7, -1.1, 0];
+  const panel = (points: number[][], tone: string) => {
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.Float32BufferAttribute(points.flat(), 3));
+    geometry.computeVertexNormals();
+    add(g, geometry, paint(tone, { roughness: 0.55, clearcoat: 0.2, side: THREE.DoubleSide, flatShading: true }));
+  };
+  panel([nose, left, spine], "#f5f8ff");
+  panel([nose, spine, right], "#dbe4ff");
+  panel([nose, spine, keel], "#a9b8f5");
+  const dot = paint("#35e0d0", { roughness: 0.2 });
+  const trail = new THREE.QuadraticBezierCurve3(new THREE.Vector3(-2.4, 0, 0), new THREE.Vector3(-3.6, -1.9, 0), new THREE.Vector3(-1.2, -2.1, 0));
+  trail.getPoints(7).forEach((p, i) => add(g, new THREE.SphereGeometry(0.16 - i * 0.012, 20, 14), dot, p.x, p.y, p.z));
+  g.rotation.set(0.85, -0.55, 0.35);
+  return g;
+}
+
+const BUILD = { beads, lens, pocket, hourglass, eye, funnel, people, knot, plane };
 
 /** The object, centred and scaled to a height of 6 units. */
 export function buildModel(model: Model) {
@@ -273,7 +351,7 @@ export function buildModel(model: Model) {
   holder.updateMatrixWorld(true);
   const bounds = new THREE.Box3().setFromObject(object);
   // The pocket and funnel are solid, so they are drawn smaller to leave the name readable behind it.
-  const scale = ({ pocket: 5, lens: 3.8, funnel: 4.8 }[model as string] ?? 6) / bounds.getSize(new THREE.Vector3()).y;
+  const scale = ({ pocket: 5, lens: 3.8, funnel: 4.8, people: 4.4, knot: 4.6, plane: 3 }[model as string] ?? 6) / bounds.getSize(new THREE.Vector3()).y;
   object.scale.setScalar(scale);
   object.position.copy(bounds.getCenter(new THREE.Vector3()).multiplyScalar(-scale));
   return holder;

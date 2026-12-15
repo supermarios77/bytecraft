@@ -52,6 +52,7 @@ export function Stage({ items }: { items: StageItem[] }) {
 
       <ObjectCanvas
         model={item.model}
+        breakable={item.model !== "beads"} // prayer beads are not a toy to smash
         className="absolute inset-x-0 top-[19%] z-10 h-[50%] w-full lg:top-[7%] lg:h-[81%] lg:drop-shadow-[-24px_30px_28px_rgba(0,0,0,.35)]"
       />
 
@@ -71,18 +72,26 @@ export function Stage({ items }: { items: StageItem[] }) {
         </Link>
       </div>
 
-      <div className="relative z-20 grid grid-cols-3 gap-x-2 px-5 pb-4 md:grid-flow-col md:grid-cols-none md:auto-cols-fr md:px-12 md:pb-6">
-        {items.map((p, i) => (
+      <div className="relative z-20 px-5 pb-4 md:px-12 md:pb-6">
+        <div className="relative grid grid-cols-3 gap-x-2 md:grid-flow-col md:grid-cols-none md:auto-cols-fr">
+          {/* The bright bar slides to whichever project is on. shortcut: assumes one row, so three on phones. */}
+          <span
+            aria-hidden="true"
+            className="absolute top-0 left-0 h-[3px] rounded-full bg-current transition-[translate] duration-500 ease-[cubic-bezier(.16,1,.3,1)]"
+            style={{ width: `calc((100% - ${(items.length - 1) * 8}px) / ${items.length})`, translate: `calc(${index * 100}% + ${index * 8}px)` }}
+          />
+          {items.map((p, i) => (
           <button
             key={p.slug}
             type="button"
             aria-pressed={i === index}
             onClick={() => i !== index && setShown([i, index])}
-            className={`min-h-12 cursor-pointer border-t-[3px] pt-2 text-left text-[15px] leading-tight md:text-[19px] ${i === index ? "border-current font-black" : "border-current/35 font-medium"}`}
+            className={`min-h-12 cursor-pointer border-t-[3px] pt-2 text-left text-[15px] leading-tight md:text-[19px] border-current/35 ${i === index ? "font-black" : "font-medium"}`}
           >
             {p.name}, {p.status}
           </button>
         ))}
+        </div>
       </div>
     </section>
   );

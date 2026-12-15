@@ -2,7 +2,7 @@
 
 /* The same values as PAGE and TYPE in components/stage/themes.ts. */
 @theme {
-  --color-paper: #05070f;
+  --color-paper: #05070f; /* the dark navy used on bright things; never flips */
   --color-raised: #0d1222;
   --color-ink: #e9efff;
   --color-muted: #98a2bd;
@@ -186,4 +186,21 @@ html:has(.airmail) {
   to {
     clip-path: circle(150% at 50% 100%);
   }
+}
+
+/* The footer bug. */
+@keyframes flutter { from { scale: 1 1; } to { scale: 0.55 1; } }
+@keyframes scurry { from { rotate: -7deg; } to { rotate: 7deg; } }
+@keyframes blink { 0%, 92%, 100% { scale: 1 1; } 95% { scale: 1 0.1; } }
+@keyframes pop { from { scale: 0.2; } 60% { scale: 1.25; } to { scale: 1; } }
+@keyframes splat { from { scale: 0.4; } 25% { scale: 1.3; opacity: 1; } to { scale: 1.1; opacity: 0; } }
+.bug-wing { opacity: 0; transition: opacity 0.2s; transform-box: fill-box; }
+.bug-wing-left { transform-origin: right center; }
+.bug-wing-right { transform-origin: left center; }
+[data-flying] .bug-wing { opacity: 0.9; }
+@media (prefers-reduced-motion: no-preference) {
+  .bug-legs { transform-origin: 24px 29px; animation: scurry 0.16s ease-in-out infinite alternate; }
+  .bug-legs-b { animation-direction: alternate-reverse; }
+  .bug-eyes { transform-origin: 24px 12px; animation: blink 3.4s infinite; }
+  [data-flying] .bug-wing { animation: flutter 0.16s ease-in-out infinite alternate; }
 }

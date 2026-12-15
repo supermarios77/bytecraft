@@ -66,10 +66,10 @@ const sections: LegalSection[] = [
   },
   {
     id: "email",
-    title: "Emailing us",
+    title: "Contacting us",
     body: (
       <Use
-        name="Support and enquiries"
+        name="Support, enquiries and the Hire us form"
         what="Your email address, your name if you give it, and whatever you send us, including screenshots."
         why="To answer you and fix your problem."
         basis="Our legitimate interest in helping people who write to us, or steps towards a contract if you want to hire us."
@@ -139,7 +139,7 @@ const sections: LegalSection[] = [
         <p>We do not sell personal data, and we do not share it for advertising. These companies help us run things:</p>
         <ul>
           <li>Vercel, which hosts this website ({out("https://vercel.com/legal/privacy-notice", "its privacy notice")});</li>
-          <li>Resend, which {signupOpen() ? "sends" : "will send"} the newsletter ({out("https://resend.com/legal/privacy-policy", "its privacy policy")});</li>
+          <li>Resend, which delivers messages from the Hire us form and {signupOpen() ? "sends" : "will send"} the newsletter ({out("https://resend.com/legal/privacy-policy", "its privacy policy")});</li>
           <li>Apple, for the App Store, payments, iCloud and app crash and usage reporting ({out("https://www.apple.com/legal/privacy/", "its privacy policy")});</li>
           <li>the company that provides our email.</li>
         </ul>

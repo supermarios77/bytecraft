@@ -22,6 +22,8 @@ export type Project = {
   draftStory?: boolean;
   model?: "lens" | "beads" | "pocket"; // the 3D object on the home stage
   line?: string; // home stage sentence, when the summary is not enough
+  facts?: { title: string; text: string }[]; // shipped apps: the /apps page
+  appStore?: string;
 };
 
 export type Note = {

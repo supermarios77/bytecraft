@@ -51,7 +51,7 @@ export default function Home() {
                 </span>
               ))}
             </h2>
-            <p className="mt-10 max-w-[520px] text-lg leading-relaxed md:ml-auto md:text-2xl" style={{ color: PAGE.muted }}>
+            <p className="mt-10 max-w-[520px] text-lg leading-relaxed text-muted md:ml-auto md:text-2xl">
               We build apps and AI tools, ship the ones that survive, and say what went wrong with the rest.
             </p>
           </div>

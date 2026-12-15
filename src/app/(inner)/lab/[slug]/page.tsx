@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 import { Markdown } from "@/components/markdown";
 import { Poster } from "@/components/poster";
 import { THEMES } from "@/components/stage/themes";
-import { gutter, heading, inner, title } from "@/components/styles";
+import { gutter, heading, inner, textLink, title } from "@/components/styles";
 import { getProjects } from "@/lib/content";
 
 export const dynamicParams = false;
@@ -39,6 +39,11 @@ export default async function Story({ params }: PageProps<"/lab/[slug]">) {
           <p className="max-w-[560px] text-lg md:text-2xl">{project.intro ?? project.line ?? project.summary}</p>
           <p className="font-black capitalize">{project.status}</p>
         </div>
+        {project.facts && (
+          <Link href={`/apps/${project.slug}`} className={`${textLink} mt-2`}>
+            About the app
+          </Link>
+        )}
         {!project.body && <p className="mt-4">The long version isn’t written yet. The work is ahead of the paragraphs.</p>}
         {project.body && project.draftStory && <p className="mt-4">This story is a made-up sample. It stays off the live site.</p>}
       </Poster>

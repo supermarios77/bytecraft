@@ -5,7 +5,7 @@ import type { Model } from "./models";
 import type { createScene } from "./scene";
 
 /** A canvas holding one 3D object. Decorative: everything it shows is also in the text. */
-export function ObjectCanvas({ model, className }: { model?: Model; className: string }) {
+export function ObjectCanvas({ model, breakable, className }: { model?: Model; breakable?: boolean; className: string }) {
   const [scene, setScene] = useState<ReturnType<typeof createScene>>();
   const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -28,7 +28,7 @@ export function ObjectCanvas({ model, className }: { model?: Model; className: s
     };
   }, []);
 
-  useEffect(() => scene?.show(model), [scene, model]);
+  useEffect(() => scene?.show(model, breakable), [scene, model, breakable]);
 
   return <canvas ref={canvas} aria-hidden="true" className={`cursor-grab touch-pan-y active:cursor-grabbing ${className}`} />;
 }

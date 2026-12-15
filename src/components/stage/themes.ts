@@ -15,6 +15,9 @@ export const THEMES: Record<Model | "none", { glow: string; field: string; deep:
   eye: { glow: "#a23bd0", field: "#7a22a8", deep: "#531674", accent: "#d08bf0" },
   hourglass: { glow: "#0d8a55", field: "#08704a", deep: "#055135", accent: "#4fdc9a" },
   funnel: { glow: "#c22f6b", field: "#9c1f55", deep: "#6d143b", accent: "#f07fae" },
+  people: { glow: "#6a63ff", field: "#4338e0", deep: "#2a21a8", accent: "#8b85ff" }, // the Hire us questions share the cobalt
+  knot: { glow: "#6a63ff", field: "#4338e0", deep: "#2a21a8", accent: "#8b85ff" },
+  plane: { glow: "#6a63ff", field: "#4338e0", deep: "#2a21a8", accent: "#8b85ff" },
   none: { glow: "#4a5266", field: "#363d4f", deep: "#1c212d", accent: "#98a2bd" },
 };
 

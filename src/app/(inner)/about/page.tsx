@@ -7,8 +7,6 @@ import { getProjects } from "@/lib/content";
 const description = "A small team building apps and AI tools. How we started, what we will not do and how to hire us.";
 export const metadata: Metadata = { title: "About", description };
 
-const EMAIL = "mailto:support@bytecraft.cc?subject=Working%20together";
-
 /** An open file folder: the tab, then one sheet of paper with the chapter on it. */
 function Folder({ n, colour, heading, children }: { n: number; colour: string; heading: string; children: React.ReactNode }) {
   return (
@@ -84,9 +82,9 @@ export default function About() {
           <p>Software that works, including on the bad days a demo never shows. Design that converts, meaning people sign up, buy or come back.</p>
           <p>Bring us an app that needs building, a page people visit and leave, or an AI idea you want tested before you pay for all of it.</p>
           <p>We will say no to misplaced ads, to earning from your users’ data and to shipping code nobody has read.</p>
-          <a href={EMAIL} className={`${pill} self-start bg-paper text-cool`}>
+          <Link href="/hire" className={`${pill} self-start bg-paper text-cool`}>
             Tell us about it
-          </a>
+          </Link>
         </Folder>
 
         <Folder n={4} colour="#b98cff" heading="Fair questions.">

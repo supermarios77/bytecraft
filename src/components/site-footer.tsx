@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { THEMES, TYPE } from "@/components/stage/themes";
+import { BigName } from "./big-name";
+import { BugHunt } from "./bug-hunt";
 import { NAV } from "./nav";
 import { heading, pill } from "./styles";
 
@@ -37,7 +39,7 @@ export function SiteFooter() {
         </nav>
       </div>
       <div className="mt-16 flex flex-wrap items-center justify-between gap-x-8 border-t border-current/30 py-3 md:mt-24">
-        <p>Small lab. Real bugs.</p>
+        <BugHunt />
         <div className="flex gap-6">
           {[["/privacy", "Privacy"], ["/terms", "Terms"]].map(([href, label]) => (
             <Link key={href} href={href} className="flex min-h-11 items-center underline-offset-8 hover:underline">
@@ -49,13 +51,7 @@ export function SiteFooter() {
           Back to the top
         </a>
       </div>
-      <p aria-hidden="true" className="pt-2 pb-[.06em] text-center text-[21.5cqw] font-black leading-none tracking-[-.04em] whitespace-nowrap select-none">
-        {[..."bytecraft"].map((letter, n) => (
-          <span key={n} className="inline-block transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-[.14em]">
-            {letter}
-          </span>
-        ))}
-      </p>
+      <BigName />
     </footer>
   );
 }

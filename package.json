@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test src/lib/content.test.mjs src/lib/newsletter.test.mjs src/components/stage/themes.test.mjs"
+    "test": "node --test src/lib/content.test.mjs src/lib/fall.test.mjs src/lib/bugs.test.mjs src/lib/burst.test.mjs src/lib/bricks.test.mjs src/lib/newsletter.test.mjs src/components/stage/themes.test.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

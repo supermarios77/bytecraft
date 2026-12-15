@@ -9,7 +9,7 @@
 - Images go in `public/`.
 - `draft: true` keeps a file out of production; `draftStory: true` keeps only the story out.
 
-## Newsletter (Resend)
+## Newsletter and Hire us form (Resend)
 
 Signup opens only when both are set, in `.env.local` here and in the host's settings (redeploy afterwards):
 

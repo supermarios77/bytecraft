@@ -20,8 +20,9 @@ export function ProjectRows({ projects }: { projects: Project[] }) {
               {/* Pointing at a row brings back its colour from the stage. */}
               <Link
                 href={`/lab/${p.slug}`}
-                className="group -mx-4 grid grid-cols-[1fr_96px] items-center gap-x-6 rounded-[28px] px-4 py-6 transition-colors duration-500 hover:bg-(--row) hover:text-(--row-type) focus-visible:bg-(--row) focus-visible:text-(--row-type) md:grid-cols-[minmax(0,1fr)_220px_minmax(0,.9fr)] md:py-4"
-                style={{ "--row": theme.deep, "--row-type": TYPE } as CSSProperties}
+                className="group relative isolate -mx-4 grid grid-cols-[1fr_96px] items-center gap-x-6 rounded-[28px] px-4 py-6 transition-colors duration-500 before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:bg-(image:--row) before:opacity-0 before:transition-opacity before:duration-500 hover:text-(--row-type) hover:before:opacity-100 focus-visible:text-(--row-type) focus-visible:before:opacity-100 md:grid-cols-[minmax(0,1fr)_220px_minmax(0,.9fr)] md:py-4"
+                // Brightest under the big name; the small print sits on the deep end.
+                style={{ "--row": `radial-gradient(ellipse 65% 160% at 18% 50%, ${theme.glow}, ${theme.field} 55%, ${theme.deep})`, "--row-type": TYPE } as CSSProperties}
               >
                 <span className="text-[clamp(34px,6cqw,84px)] font-black leading-none tracking-[-.04em] transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-x-3">
                   {p.name}

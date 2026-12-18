@@ -29,7 +29,7 @@ Hanken Grotesk only. Names and headings weight 900, tracking -0.035em to -0.04em
 - Pills for buttons and the navbar; 20px radius for the letter; 16px for row hover.
 
 ## Components
-- **Navbar:** two fixed white capsules, wordmark left, links right.
+- **Navbar:** one fixed dark glass bar (2026-12-18), wordmark left, links right; "Hire us" is the one filled pill; phones get Projects, Hire us and a Menu.
 - **Stage:** huge centred name with the object in front of it, line bottom left, button bottom right, tabs along the bottom.
 - **Project row:** huge name, small live 3D object, floods with the project's `deep` on hover or focus.
 - **How it goes:** four coloured file folders (bright red, orange, yellow, green with dark type; the one place warm colours are used) with staggered tabs and a sheet poking out, stacking as you scroll.
@@ -42,9 +42,9 @@ One authored moment: switching projects (colour wipe, letters, object spins in).
 Built in `models.ts` from primitives, no image or model files. Stand-ins until real screenshots or designs exist.
 
 ## Inner pages
-Base everywhere: Hanken 900, the two capsules, the cobalt footer. Each page then has its own world (classes in `globals.css`). The newsletter band appears on home only.
+Base everywhere: Hanken 900, the dark glass navbar, the cobalt footer. Each page then has its own world (classes in `globals.css`). The newsletter band appears on home only.
 - **Projects:** a green cutting mat. Objects lie on it with yellow tape name labels; the shelved ones are in the drawer below.
-- **Notes and note:** a lab notebook. Squared paper, blue ink, red margin, yellow highlighter. The capsules turn navy.
+- **Notes and note:** a lab notebook. Squared paper, blue ink, red margin, yellow highlighter..
 - **Newsletter:** airmail. Red page, the letter in a striped envelope with a stamp, signup form inside.
 - **Side quests:** a short dark heading, then one full-screen colour band per quest with a huge name and its own 3D object, stacking as you scroll. Dead ends go grey and are struck through.
 - **About:** “About us”, readable top to bottom without clicking. Each chapter is an open bright file folder holding one sheet of paper; only the FAQ answers are tucked away. Copy is dry and funny.

@@ -19,7 +19,7 @@ Direction "Stage", chosen 2026-12-13. It replaces the earlier grey-tile and ink-
 - Gradients and shadows are allowed. No Material Design, no card grids.
 - Below the stage the home page is calm, to complement it: dark, near-black blue, a plain list, no 3D. Dark only: a light mode was built and removed (2026-12-15).
 - Sound: only the easter egg blips, synthesised, and only after a click or tap. No background music (built and removed 2026-12-15), so no mute button.
-- Home order: two floating white capsules as nav (wordmark left, links right), stage, statement, projects (On the desk / Shelved), how it goes (stacking panels), notes (hidden while there are no real ones), newsletter, footer.
+- Home order: one floating dark glass bar as nav (wordmark left, links right; changed 2026-12-18), stage, statement, projects (On the desk / Shelved), how it goes (stacking panels), notes (hidden while there are no real ones), newsletter, footer.
 - Built so far: home, /lab, project story, side quests (stacked colour bands), notes, note post, newsletter, about, hire us, support, privacy, terms, 404, all in this look with the same header and footer. Each inner page has its own world (see DESIGN.md), so green, red and yellow are allowed there. The old doodle components are removed; `public/sketches/` is unused for now.
 
 ## Routes
@@ -39,7 +39,7 @@ Direction "Stage", chosen 2026-12-13. It replaces the earlier grey-tile and ink-
 | /apps/tasbihly, /apps/pagepocket | tasbihly (no design for PagePocket); own plain header and footer |
 | /apps/tasbihly/privacy, /terms | tasbihly-privacy, tasbihly-terms |
 
-Shared header and footer on all main pages (the two capsules). Tasbihly pages stay clean: no newsletter, no jokes.
+Shared header and footer on all main pages (one dark glass bar as header). Tasbihly pages stay clean: no newsletter, no jokes.
 
 ## Projects
 - Building: Altyzo (AI tools for SEO agencies)

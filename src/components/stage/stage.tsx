@@ -33,7 +33,7 @@ export function Stage({ items }: { items: StageItem[] }) {
       <div key={`wipe-${item.slug}`} aria-hidden="true" className={`stage-wipe absolute inset-0 -z-10 ${shade}`} style={wash(theme)} />
 
       {/* Sits under the floating navbar that the page provides. */}
-      <p className="relative z-20 px-5 pt-[84px] text-center text-sm font-medium md:text-base">
+      <p className="relative z-20 px-5 pt-[84px] text-center text-base font-bold md:text-[22px]">
         A small lab for software and machine learning.
       </p>
 
@@ -53,7 +53,7 @@ export function Stage({ items }: { items: StageItem[] }) {
       <ObjectCanvas
         model={item.model}
         breakable={item.model !== "beads"} // prayer beads are not a toy to smash
-        className="absolute inset-x-0 top-[19%] z-10 h-[50%] w-full lg:top-[7%] lg:h-[81%] lg:drop-shadow-[-24px_30px_28px_rgba(0,0,0,.35)]"
+        className="absolute inset-x-0 top-[31%] z-10 h-[40%] w-full lg:top-[7%] lg:h-[81%] lg:drop-shadow-[-24px_30px_28px_rgba(0,0,0,.35)]"
       />
 
       <div className="relative z-20 mt-auto flex flex-col gap-4 px-5 pb-4 md:flex-row md:items-end md:justify-between md:px-12">
@@ -63,13 +63,21 @@ export function Stage({ items }: { items: StageItem[] }) {
             Go on, spin it.
           </p>
         </div>
-        <Link
-          href={item.href}
-          className="inline-flex min-h-12 items-center self-start rounded-full px-8 text-lg font-black transition-transform hover:-translate-y-0.5 md:min-h-16 md:self-auto md:text-[21px]"
-          style={{ background: TYPE, color: theme.deep }}
-        >
-          {item.action}
-        </Link>
+        <div className="flex flex-wrap items-center gap-3 self-start md:self-auto">
+          <Link
+            href={item.href}
+            className="inline-flex min-h-12 items-center rounded-full px-6 text-lg font-black transition-transform hover:-translate-y-0.5 md:min-h-16 md:px-8 md:text-[21px]"
+            style={{ background: TYPE, color: theme.deep }}
+          >
+            {item.action}
+          </Link>
+          <Link
+            href="/hire"
+            className="inline-flex min-h-12 items-center rounded-full border-2 border-current px-6 text-lg font-black transition-transform hover:-translate-y-0.5 md:min-h-16 md:px-8 md:text-[21px]"
+          >
+            Work with us
+          </Link>
+        </div>
       </div>
 
       <div className="relative z-20 px-5 pb-4 md:px-12 md:pb-6">
@@ -88,7 +96,9 @@ export function Stage({ items }: { items: StageItem[] }) {
             onClick={() => i !== index && setShown([i, index])}
             className={`min-h-12 cursor-pointer border-t-[3px] pt-2 text-left text-[15px] leading-tight md:text-[19px] border-current/35 ${i === index ? "font-black" : "font-medium"}`}
           >
-            {p.name}, {p.status}
+            <span className="block md:inline">{p.name}</span>
+            <span className="hidden md:inline">, </span>
+            <span className="block text-[13px] font-medium md:inline md:text-[19px]">{p.status}</span>
           </button>
         ))}
         </div>

@@ -38,6 +38,7 @@ Direction "Stage", chosen 2026-12-13. It replaces the earlier grey-tile and ink-
 | /privacy, /terms | none (asked 2026-12-14); cover every product; the Tasbihly addresses redirect here |
 | /apps/tasbihly, /apps/pagepocket | tasbihly (no design for PagePocket); own plain header and footer |
 | /apps/tasbihly/privacy, /terms | tasbihly-privacy, tasbihly-terms |
+| /sixandout/privacy | none (asked 2026-12-24); the game's own policy, same look as /privacy |
 
 Shared header and footer on all main pages (the two capsules). Tasbihly pages stay clean: no newsletter, no jokes.
 

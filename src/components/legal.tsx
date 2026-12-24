@@ -9,13 +9,13 @@ export const email = (
   </a>
 );
 
-/** A plain document: privacy and terms share it. */
-export function Legal({ heading, intro, sections }: { heading: string; intro: React.ReactNode; sections: LegalSection[] }) {
+/** A plain document: the privacy and terms pages share it. */
+export function Legal({ heading, intro, sections, updated = "14 December 2026" }: { heading: string; intro: React.ReactNode; sections: LegalSection[]; updated?: string }) {
   return (
     <div className={`${gutter} pt-28 pb-20 md:pt-36 md:pb-32`}>
       <article className="mx-auto max-w-[720px] text-lg leading-relaxed">
         <h1 className={title}>{heading}</h1>
-        <p className="mt-6 text-muted">Last updated 14 December 2026.</p>
+        <p className="mt-6 text-muted">Last updated {updated}.</p>
         <div className="mt-8">{intro}</div>
         <nav aria-label="On this page" className="mt-10">
           <ul className="grid gap-x-8 sm:grid-cols-2">

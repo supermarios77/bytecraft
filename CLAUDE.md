@@ -8,6 +8,7 @@ Main action: explore a project. Then: subscribe, or "work with us".
 ## Stack
 - Next.js, latest stable, from `create-next-app@latest`: TypeScript, ESLint, Tailwind CSS, App Router. Node 20.9+.
 - This folder is not empty, so scaffold into a temporary folder and merge it in. Keep this file; if the scaffold adds AGENTS.md, keep both.
+- Hosted on Cloudflare Workers via `@opennextjs/cloudflare`. Workers can't read `content/`, so pages are served as built (`open-next.config.ts`); `npm run preview` tests in Cloudflare's runtime.
 - Content lives in the repo (Markdown/MDX plus images). Adding a project or note = one file plus images. No database, no CMS.
 - Ask before adding paid services, analytics, or other third parties.
 
